@@ -1,4 +1,4 @@
-# Firebase Studio
+# Techastra Studio
 
 This is a NextJS starter in Firebase Studio.
 
