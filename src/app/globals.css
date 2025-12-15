@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --background: 40 33% 98%; /* Pale cream */
+    --background: 40 33% 98% / 0.6; /* Pale cream with transparency */
     --foreground: 222 47% 11%;
-    --card: 40 33% 98%;
+    --card: 40 33% 98% / 0.8; /* Semi-transparent cards */
     --card-foreground: 222 47% 11%;
     --popover: 40 33% 98%;
     --popover-foreground: 222 47% 11%;
@@ -24,7 +24,7 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 30 100% 60%;
     --radius: 0.5rem;
-    --sidebar-background: 240 5% 96%;
+    --sidebar-background: 240 5% 96% / 0.6;
     --sidebar-foreground: 222 47% 11%;
     --sidebar-primary: 30 100% 60%;
     --sidebar-primary-foreground: 222 47% 11%;
@@ -35,9 +35,9 @@
   }
 
   .dark {
-    --background: 222 47% 11%;
+    --background: 222 47% 11% / 0.6;
     --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
+    --card: 222 47% 11% / 0.8;
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
@@ -54,7 +54,7 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 30 100% 60%;
-    --sidebar-background: 222 47% 11%;
+    --sidebar-background: 222 47% 11% / 0.6;
     --sidebar-foreground: 210 40% 98%;
     --sidebar-primary: 30 100% 60%;
     --sidebar-primary-foreground: 222 47% 11%;
