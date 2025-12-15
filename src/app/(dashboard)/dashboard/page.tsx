@@ -16,6 +16,7 @@ import { getDashboardStats, getShipments, getTopDrivers } from "@/lib/data";
 import { Activity, AlertTriangle, Wallet, Star } from "lucide-react";
 import { TruckIcon } from "@/components/icons/TruckIcon";
 import { useLanguage } from "@/context/language-context";
+import LiveFleetMap from "./_components/live-fleet-map";
 
 export default function DashboardPage() {
   const stats = getDashboardStats();
@@ -163,10 +164,8 @@ export default function DashboardPage() {
                 <CardHeader>
                 <CardTitle>{t('Live Fleet View')}</CardTitle>
                 </CardHeader>
-                <CardContent>
-                <div className="flex h-full min-h-[300px] w-full items-center justify-center rounded-lg border-2 border-dashed bg-muted/50 p-4">
-                    <p className="text-muted-foreground">{t('Map Placeholder')}</p>
-                </div>
+                <CardContent className="h-[400px] p-0">
+                    <LiveFleetMap />
                 </CardContent>
             </Card>
         </div>
