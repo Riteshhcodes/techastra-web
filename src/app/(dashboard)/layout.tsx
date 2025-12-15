@@ -4,7 +4,6 @@ import {
   SidebarHeader,
   SidebarContent,
   SidebarFooter,
-  SidebarInset,
 } from "@/components/ui/sidebar";
 import { Logo } from "@/components/icons/Logo";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
@@ -31,9 +30,9 @@ export default function DashboardLayout({
             {/* Can add footer content here */}
           </SidebarFooter>
         </Sidebar>
-        <SidebarInset>
+        <main className="flex flex-col">
             {children}
-        </SidebarInset>
+        </main>
       </div>
     </SidebarProvider>
   );
