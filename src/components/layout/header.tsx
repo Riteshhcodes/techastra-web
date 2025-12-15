@@ -1,10 +1,49 @@
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { UserNav } from "@/components/layout/user-nav";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+  } from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { Globe } from "lucide-react";
 
 type HeaderProps = {
     title: string;
     description?: string;
 };
+
+function LanguageSelector() {
+    // In a real app, you'd use a state management solution
+    // to handle the selected language and translations.
+    const languages = [
+      { code: 'en', name: 'English' },
+      { code: 'hi', name: 'हिन्दी' },
+      { code: 'pa', name: 'ਪੰਜਾਬੀ' },
+      { code: 'ta', name: 'தமிழ்' },
+      { code: 'te', name: 'తెలుగు' },
+      { code: 'mr', name: 'मराठी' },
+    ];
+  
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <Globe className="h-5 w-5" />
+            <span className="sr-only">Select language</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          {languages.map((lang) => (
+            <DropdownMenuItem key={lang.code} onSelect={() => console.log(`Language changed to ${lang.name}`)}>
+              {lang.name}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+}
 
 export function Header({ title, description }: HeaderProps) {
   return (
@@ -16,7 +55,10 @@ export function Header({ title, description }: HeaderProps) {
             <p className="hidden text-sm text-muted-foreground md:block">{description}</p>
         )}
       </div>
-      <UserNav />
+      <div className="flex items-center gap-2">
+        <LanguageSelector />
+        <UserNav />
+      </div>
     </header>
   );
 }
