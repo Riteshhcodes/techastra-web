@@ -1,3 +1,5 @@
+
+'use client';
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -13,11 +15,13 @@ import { Badge } from "@/components/ui/badge";
 import { getDashboardStats, getShipments, getTopDrivers } from "@/lib/data";
 import { Activity, AlertTriangle, Wallet, Star } from "lucide-react";
 import { TruckIcon } from "@/components/icons/TruckIcon";
+import { useLanguage } from "@/context/language-context";
 
 export default function DashboardPage() {
   const stats = getDashboardStats();
   const recentShipments = getShipments().slice(0, 5);
   const topDrivers = getTopDrivers();
+  const { t } = useLanguage();
 
   const getStatusVariant = (status: string) => {
     switch (status) {
@@ -41,54 +45,54 @@ export default function DashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Active Shipments
+                {t('Active Shipments')}
               </CardTitle>
               <TruckIcon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats.activeShipments}</div>
               <p className="text-xs text-muted-foreground">
-                Currently on the move
+                {t('Currently on the move')}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Vehicles on Road
+                {t('Vehicles on Road')}
               </CardTitle>
               <Activity className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats.vehiclesOnRoad}</div>
               <p className="text-xs text-muted-foreground">
-                Total active vehicles
+                {t('Total active vehicles')}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pending Payments</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('Pending Payments')}</CardTitle>
               <Wallet className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats.pendingPayments}</div>
               <p className="text-xs text-muted-foreground">
-                Awaiting settlement
+                {t('Awaiting settlement')}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Maintenance Alerts
+                {t('Maintenance Alerts')}
               </CardTitle>
               <AlertTriangle className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats.maintenanceAlerts}</div>
               <p className="text-xs text-muted-foreground">
-                Vehicles needing attention
+                {t('Vehicles needing attention')}
               </p>
             </CardContent>
           </Card>
@@ -96,16 +100,16 @@ export default function DashboardPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
           <Card className="lg:col-span-4">
             <CardHeader>
-              <CardTitle>Recent Shipments</CardTitle>
+              <CardTitle>{t('Recent Shipments')}</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Shipment ID</TableHead>
-                    <TableHead>Destination</TableHead>
-                    <TableHead className="hidden md:table-cell">Driver</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>{t('Shipment ID')}</TableHead>
+                    <TableHead>{t('Destination')}</TableHead>
+                    <TableHead className="hidden md:table-cell">{t('Driver')}</TableHead>
+                    <TableHead>{t('Status')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -116,7 +120,7 @@ export default function DashboardPage() {
                       <TableCell className="hidden md:table-cell">{shipment.driver}</TableCell>
                       <TableCell>
                         <Badge variant={getStatusVariant(shipment.status)}>
-                          {shipment.status}
+                          {t(shipment.status)}
                         </Badge>
                       </TableCell>
                     </TableRow>
@@ -127,9 +131,9 @@ export default function DashboardPage() {
           </Card>
           <Card className="lg:col-span-3">
             <CardHeader>
-              <CardTitle>Top Rated Drivers</CardTitle>
+              <CardTitle>{t('Top Rated Drivers')}</CardTitle>
               <p className="text-sm text-muted-foreground">
-                Last month's most hired drivers with 4+ stars.
+                {t("Last month's most hired drivers with 4+ stars.")}
               </p>
             </CardHeader>
             <CardContent>
@@ -145,7 +149,7 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-1 text-sm text-muted-foreground">
                         <Star className="h-4 w-4 fill-primary text-primary" />
                         <span>{driver.rating.toFixed(1)}</span>
-                        <span className="text-xs">({driver.hires} hires)</span>
+                        <span className="text-xs">({driver.hires} {t('hires')})</span>
                       </div>
                     </div>
                   </div>
@@ -157,11 +161,11 @@ export default function DashboardPage() {
         <div className="grid gap-4">
             <Card>
                 <CardHeader>
-                <CardTitle>Live Fleet View</CardTitle>
+                <CardTitle>{t('Live Fleet View')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                 <div className="flex h-full min-h-[300px] w-full items-center justify-center rounded-lg border-2 border-dashed bg-muted/50 p-4">
-                    <p className="text-muted-foreground">Map Placeholder</p>
+                    <p className="text-muted-foreground">{t('Map Placeholder')}</p>
                 </div>
                 </CardContent>
             </Card>

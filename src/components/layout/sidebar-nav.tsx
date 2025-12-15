@@ -1,9 +1,12 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Gauge, Truck, Route, Wrench, FileText, DollarSign } from 'lucide-react';
+import { Gauge, Truck, Route, Wrench, FileText } from 'lucide-react';
 import Link from 'next/link';
+import { useLanguage } from '@/context/language-context';
+import { DollarSignIcon } from '../icons/DollarSignIcon';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Gauge },
@@ -11,11 +14,12 @@ const navItems = [
   { href: '/dashboard/routes', label: 'AI Routes', icon: Route },
   { href: '/dashboard/maintenance', label: 'Maintenance', icon: Wrench },
   { href: '/dashboard/documents', label: 'Documents', icon: FileText },
-  { href: '/dashboard/payments', label: 'Payments', icon: DollarSign },
+  { href: '/dashboard/payments', label: 'Payments', icon: DollarSignIcon },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   return (
     <SidebarMenu>
@@ -28,7 +32,7 @@ export function SidebarNav() {
           >
             <Link href={item.href}>
               <item.icon className="h-5 w-5" />
-              <span>{item.label}</span>
+              <span>{t(item.label)}</span>
             </Link>
           </SidebarMenuButton>
         </SidebarMenuItem>
