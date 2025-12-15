@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { LogOut, Settings, User } from "lucide-react";
+import { LifeBuoy, LogOut, MessageSquare, Settings, User } from "lucide-react";
 
 export function UserNav() {
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
@@ -51,6 +51,17 @@ export function UserNav() {
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />
             <span>Settings</span>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem>
+            <MessageSquare className="mr-2 h-4 w-4" />
+            <span>Chatbot</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <LifeBuoy className="mr-2 h-4 w-4" />
+            <span>Help & Support</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
