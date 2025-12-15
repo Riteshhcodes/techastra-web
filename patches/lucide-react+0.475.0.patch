@@ -1,0 +1,17 @@
+diff --git a/node_modules/lucide-react/dist/esm/createLucideIcon.js b/node_modules/lucide-react/dist/esm/createLucideIcon.js
+index 4192a68..57245b7 100644
+--- a/node_modules/lucide-react/dist/esm/createLucideIcon.js
++++ b/node_modules/lucide-react/dist/esm/createLucideIcon.js
+@@ -3,6 +3,11 @@
+ import defaultAttributes from './defaultAttributes.js';
+ 
+ const createLucideIcon = (iconName, iconNode) => {
++  // Added for Firebase Studio
++  if (typeof iconNode === 'function') {
++    return iconNode;
++  }
++
+   const Component = forwardRef(
+     ({ color = 'currentColor', size = 24, strokeWidth = 2, absoluteStrokeWidth, children, ...rest }, ref) => {
+       const customAttrs = rest.className?.includes('lucide-') ? {} : { ['data-lucide']: iconName };
+

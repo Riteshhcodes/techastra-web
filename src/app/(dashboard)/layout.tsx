@@ -1,0 +1,40 @@
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarInset,
+} from "@/components/ui/sidebar";
+import { Logo } from "@/components/icons/Logo";
+import { SidebarNav } from "@/components/layout/sidebar-nav";
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen lg:grid lg:grid-cols-[auto_1fr]">
+        <Sidebar className="lg:border-r" side="left" collapsible="icon">
+          <SidebarHeader className="flex items-center gap-2 border-b p-4">
+            <Logo className="h-8 w-8" />
+            <h2 className="text-xl font-bold tracking-tight text-primary">
+              TechAstra
+            </h2>
+          </SidebarHeader>
+          <SidebarContent className="p-2">
+            <SidebarNav />
+          </SidebarContent>
+          <SidebarFooter className="p-4 border-t">
+            {/* Can add footer content here */}
+          </SidebarFooter>
+        </Sidebar>
+        <SidebarInset>
+            {children}
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
+  );
+}

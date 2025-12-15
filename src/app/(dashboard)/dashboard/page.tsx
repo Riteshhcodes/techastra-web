@@ -1,0 +1,140 @@
+import { Header } from "@/components/layout/header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { getDashboardStats, getShipments } from "@/lib/data";
+import { Activity, AlertTriangle, Wallet } from "lucide-react";
+import { TruckIcon } from "@/components/icons/TruckIcon";
+
+export default function DashboardPage() {
+  const stats = getDashboardStats();
+  const recentShipments = getShipments().slice(0, 5);
+
+  const getStatusVariant = (status: string) => {
+    switch (status) {
+      case "On Time":
+      case "In Transit":
+        return "secondary";
+      case "Delivered":
+        return "default";
+      case "Delayed":
+        return "destructive";
+      default:
+        return "outline";
+    }
+  };
+
+  return (
+    <>
+      <Header title="Dashboard" description="Welcome back, here's your fleet overview." />
+      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Active Shipments
+              </CardTitle>
+              <TruckIcon className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{stats.activeShipments}</div>
+              <p className="text-xs text-muted-foreground">
+                Currently on the move
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Vehicles on Road
+              </CardTitle>
+              <Activity className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{stats.vehiclesOnRoad}</div>
+              <p className="text-xs text-muted-foreground">
+                Total active vehicles
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Pending Payments</CardTitle>
+              <Wallet className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{stats.pendingPayments}</div>
+              <p className="text-xs text-muted-foreground">
+                Awaiting settlement
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Maintenance Alerts
+              </CardTitle>
+              <AlertTriangle className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{stats.maintenanceAlerts}</div>
+              <p className="text-xs text-muted-foreground">
+                Vehicles needing attention
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+          <Card className="lg:col-span-4">
+            <CardHeader>
+              <CardTitle>Recent Shipments</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Shipment ID</TableHead>
+                    <TableHead>Destination</TableHead>
+                    <TableHead className="hidden md:table-cell">Driver</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {recentShipments.map((shipment) => (
+                    <TableRow key={shipment.id}>
+                      <TableCell className="font-medium">{shipment.id}</TableCell>
+                      <TableCell>{shipment.destination}</TableCell>
+                      <TableCell className="hidden md:table-cell">{shipment.driver}</TableCell>
+                      <TableCell>
+                        <Badge variant={getStatusVariant(shipment.status)}>
+                          {shipment.status}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+          <Card className="lg:col-span-3">
+            <CardHeader>
+              <CardTitle>Live Fleet View</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex h-full min-h-[300px] w-full items-center justify-center rounded-lg border-2 border-dashed bg-muted/50 p-4">
+                  <p className="text-muted-foreground">Map Placeholder</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </>
+  );
+}
