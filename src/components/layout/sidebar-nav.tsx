@@ -28,10 +28,11 @@ export function SidebarNav() {
           <SidebarMenuButton
             asChild
             isActive={pathname === item.href}
+            size="lg"
             className="text-base"
           >
             <Link href={item.href}>
-              <item.icon className="h-5 w-5" />
+              <item.icon className="h-5 w-5 text-black" />
               <span>{t(item.label)}</span>
             </Link>
           </SidebarMenuButton>
