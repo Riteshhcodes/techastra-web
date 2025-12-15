@@ -1,5 +1,6 @@
 "use client";
 
+import { useContext } from 'react';
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { UserNav } from "@/components/layout/user-nav";
 import {
@@ -9,7 +10,8 @@ import {
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Globe } from "lucide-react";
+import { Globe }s from "lucide-react";
+import { LanguageContext, languages } from '@/context/language-context';
 
 type HeaderProps = {
     title: string;
@@ -17,16 +19,7 @@ type HeaderProps = {
 };
 
 function LanguageSelector() {
-    // In a real app, you'd use a state management solution
-    // to handle the selected language and translations.
-    const languages = [
-      { code: 'en', name: 'English' },
-      { code: 'hi', name: 'हिन्दी' },
-      { code: 'pa', name: 'ਪੰਜਾਬੀ' },
-      { code: 'ta', name: 'தமிழ்' },
-      { code: 'te', name: 'తెలుగు' },
-      { code: 'mr', name: 'मराठी' },
-    ];
+    const { setLanguage } = useContext(LanguageContext);
   
     return (
       <DropdownMenu>
@@ -38,7 +31,7 @@ function LanguageSelector() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {languages.map((lang) => (
-            <DropdownMenuItem key={lang.code} onSelect={() => console.log(`Language changed to ${lang.name}`)}>
+            <DropdownMenuItem key={lang.code} onSelect={() => setLanguage(lang.code)}>
               {lang.name}
             </DropdownMenuItem>
           ))}
@@ -48,11 +41,14 @@ function LanguageSelector() {
 }
 
 export function Header({ title, description }: HeaderProps) {
+  const { translations } = useContext(LanguageContext);
+  const translatedTitle = translations[title] || title;
+
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
       <SidebarTrigger className="md:hidden" />
       <div className="flex-1">
-        <h1 className="text-xl font-bold tracking-tight md:text-2xl text-foreground">{title}</h1>
+        <h1 className="text-xl font-bold tracking-tight md:text-2xl text-foreground">{translatedTitle}</h1>
         {description && (
             <p className="hidden text-sm text-muted-foreground md:block">{description}</p>
         )}
