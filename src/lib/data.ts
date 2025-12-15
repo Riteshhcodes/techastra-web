@@ -27,9 +27,17 @@ export type Payment = {
 };
 
 export type Vehicle = {
-  id: string;
+  id:string;
   driver: string;
   status: 'On Road' | 'Idle' | 'Maintenance';
+};
+
+export type TopDriver = {
+  id: string;
+  name: string;
+  rating: number;
+  hires: number;
+  avatar: string;
 };
 
 const shipments: Shipment[] = [
@@ -62,11 +70,19 @@ const vehicles: Vehicle[] = [
     { id: 'GJ05IJ7890', driver: 'Manish Verma', status: 'Maintenance' },
 ];
 
+const topDrivers: TopDriver[] = [
+    { id: 'DRV-001', name: 'Rajesh Kumar', rating: 4.8, hires: 25, avatar: 'https://picsum.photos/seed/101/40/40' },
+    { id: 'DRV-002', name: 'Suresh Patel', rating: 4.6, hires: 22, avatar: 'https://picsum.photos/seed/102/40/40' },
+    { id: 'DRV-003', name: 'Manish Verma', rating: 4.9, hires: 28, avatar: 'https://picsum.photos/seed/103/40/40' },
+    { id: 'DRV-004', name: 'Karan Sharma', rating: 4.5, hires: 20, avatar: 'https://picsum.photos/seed/104/40/40' },
+];
+
 
 export const getShipments = () => shipments;
 export const getDocuments = () => documents;
 export const getPayments = () => payments;
 export const getVehicles = () => vehicles;
+export const getTopDrivers = () => topDrivers.filter(d => d.rating >= 4).sort((a, b) => b.hires - a.hires);
 
 export const getDashboardStats = () => {
     return {

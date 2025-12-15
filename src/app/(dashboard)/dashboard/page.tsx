@@ -8,14 +8,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { getDashboardStats, getShipments } from "@/lib/data";
-import { Activity, AlertTriangle, Wallet } from "lucide-react";
+import { getDashboardStats, getShipments, getTopDrivers } from "@/lib/data";
+import { Activity, AlertTriangle, Wallet, Star } from "lucide-react";
 import { TruckIcon } from "@/components/icons/TruckIcon";
 
 export default function DashboardPage() {
   const stats = getDashboardStats();
   const recentShipments = getShipments().slice(0, 5);
+  const topDrivers = getTopDrivers();
 
   const getStatusVariant = (status: string) => {
     switch (status) {
@@ -125,14 +127,44 @@ export default function DashboardPage() {
           </Card>
           <Card className="lg:col-span-3">
             <CardHeader>
-              <CardTitle>Live Fleet View</CardTitle>
+              <CardTitle>Top Rated Drivers</CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Last month's most hired drivers with 4+ stars.
+              </p>
             </CardHeader>
             <CardContent>
-              <div className="flex h-full min-h-[300px] w-full items-center justify-center rounded-lg border-2 border-dashed bg-muted/50 p-4">
-                  <p className="text-muted-foreground">Map Placeholder</p>
+              <div className="space-y-4">
+                {topDrivers.map((driver) => (
+                  <div key={driver.id} className="flex items-center gap-4">
+                    <Avatar className="h-10 w-10">
+                      <AvatarImage src={driver.avatar} alt={driver.name} />
+                      <AvatarFallback>{driver.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <p className="font-medium">{driver.name}</p>
+                      <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                        <Star className="h-4 w-4 fill-primary text-primary" />
+                        <span>{driver.rating.toFixed(1)}</span>
+                        <span className="text-xs">({driver.hires} hires)</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>
+        </div>
+        <div className="grid gap-4">
+            <Card>
+                <CardHeader>
+                <CardTitle>Live Fleet View</CardTitle>
+                </CardHeader>
+                <CardContent>
+                <div className="flex h-full min-h-[300px] w-full items-center justify-center rounded-lg border-2 border-dashed bg-muted/50 p-4">
+                    <p className="text-muted-foreground">Map Placeholder</p>
+                </div>
+                </CardContent>
+            </Card>
         </div>
       </main>
     </>
