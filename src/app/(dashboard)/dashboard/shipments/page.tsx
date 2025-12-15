@@ -10,6 +10,8 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getShipments } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import { MapPin } from "lucide-react";
 
 export default function ShipmentsPage() {
   const shipments = getShipments();
@@ -46,6 +48,7 @@ export default function ShipmentsPage() {
                   <TableHead>Status</TableHead>
                   <TableHead>Driver</TableHead>
                   <TableHead>ETA</TableHead>
+                  <TableHead className="text-right">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -61,6 +64,12 @@ export default function ShipmentsPage() {
                     </TableCell>
                     <TableCell>{shipment.driver}</TableCell>
                     <TableCell>{shipment.estimatedDelivery}</TableCell>
+                    <TableCell className="text-right">
+                      <Button variant="outline" size="sm">
+                        <MapPin className="mr-2 h-4 w-4" />
+                        Track
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
