@@ -19,7 +19,7 @@ export default function DashboardLayout({
   return (
     <LanguageProvider>
       <SidebarProvider>
-        <div className="min-h-screen lg:grid lg:grid-cols-[auto_1fr] bg-cover bg-center bg-no-repeat">
+        <div className="min-h-screen grid grid-cols-1 md:grid-cols-[auto_1fr] bg-cover bg-center bg-no-repeat">
           <Sidebar className="lg:border-r bg-background/80 backdrop-blur-sm" side="left" collapsible="icon">
             <SidebarHeader className="flex items-center gap-2 border-b p-4">
               <Logo className="h-8 w-8" />
