@@ -10,7 +10,7 @@ import {
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Globe }s from "lucide-react";
+import { Globe } from "lucide-react";
 import { LanguageContext, languages } from '@/context/language-context';
 
 type HeaderProps = {
