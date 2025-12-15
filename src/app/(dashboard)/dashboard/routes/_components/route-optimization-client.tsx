@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { getOptimalRoute } from '../actions';
 import type { OptimizeRouteOutput } from '@/ai/flows/ai-route-optimization';
-import { Loader2, MapPinned, Fuel, Clock, Route } from 'lucide-react';
+import { Loader2, MapPinned, Fuel, Clock, Route, DollarSign } from 'lucide-react';
 
 const formSchema = z.object({
   startLocation: z.string().min(1, 'Start location is required'),
@@ -220,7 +220,7 @@ export function RouteOptimizationClient() {
                  {result.costEstimate && (
                     <div className="flex items-center gap-4">
                         <div className="rounded-full bg-secondary p-3 text-secondary-foreground">
-                            <DollarSignIcon className="h-6 w-6" />
+                            <DollarSign className="h-6 w-6" />
                         </div>
                         <div>
                             <h3 className="font-semibold">Estimated Cost</h3>

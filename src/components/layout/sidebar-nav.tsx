@@ -2,21 +2,16 @@
 
 import { usePathname } from 'next/navigation';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { GaugeIcon } from '@/components/icons/GaugeIcon';
-import { TruckIcon } from '@/components/icons/TruckIcon';
-import { RouteIcon } from '@/components/icons/RouteIcon';
-import { WrenchIcon } from '@/components/icons/WrenchIcon';
-import { FileTextIcon } from '@/components/icons/FileTextIcon';
-import { DollarSignIcon } from '@/components/icons/DollarSignIcon';
+import { Gauge, Truck, Route, Wrench, FileText, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 
 const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: GaugeIcon },
-  { href: '/dashboard/shipments', label: 'Shipments', icon: TruckIcon },
-  { href: '/dashboard/routes', label: 'AI Routes', icon: RouteIcon },
-  { href: '/dashboard/maintenance', label: 'Maintenance', icon: WrenchIcon },
-  { href: '/dashboard/documents', label: 'Documents', icon: FileTextIcon },
-  { href: '/dashboard/payments', label: 'Payments', icon: DollarSignIcon },
+  { href: '/dashboard', label: 'Dashboard', icon: Gauge },
+  { href: '/dashboard/shipments', label: 'Shipments', icon: Truck },
+  { href: '/dashboard/routes', label: 'AI Routes', icon: Route },
+  { href: '/dashboard/maintenance', label: 'Maintenance', icon: Wrench },
+  { href: '/dashboard/documents', label: 'Documents', icon: FileText },
+  { href: '/dashboard/payments', label: 'Payments', icon: DollarSign },
 ];
 
 export function SidebarNav() {
@@ -32,8 +27,10 @@ export function SidebarNav() {
               className="text-base"
               asChild
             >
-              <item.icon className="h-5 w-5" />
-              <span>{item.label}</span>
+              <a>
+                <item.icon className="h-5 w-5" />
+                <span>{item.label}</span>
+              </a>
             </SidebarMenuButton>
           </Link>
         </SidebarMenuItem>
