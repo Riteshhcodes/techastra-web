@@ -29,10 +29,10 @@ export function SidebarNav() {
             asChild
             isActive={pathname === item.href}
             size="lg"
-            className="text-base"
+            className="text-lg py-8"
           >
             <Link href={item.href}>
-              <item.icon className="h-5 w-5 text-black" />
+              <item.icon className="h-6 w-6 text-black stroke-[2.5]" />
               <span>{t(item.label)}</span>
             </Link>
           </SidebarMenuButton>
